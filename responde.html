@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Você que namora +EU?</title>
+<style>
+  :root { --red: #ff1838; --blue: #123bff; --black: #000; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: #000; color: var(--red);
+    display: grid; place-items: center; font-family: Georgia, "Times New Roman", serif;
+    font-style: italic; text-align: center; padding: 24px;
+  }
+  main { width: min(100%, 620px); }
+  h1 {
+    font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.2; margin: 0 0 34px;
+    color: var(--red); text-shadow: 2px 2px 0 #080808, -1px -1px 0 #080808;
+  }
+  .options { display: grid; gap: 14px; width: min(100%, 360px); margin: auto; }
+  button {
+    width: 100%; border: 2px solid var(--blue); border-radius: 12px;
+    background: #080808; color: var(--red); padding: 15px 20px;
+    font: italic bold 1.2rem Georgia, "Times New Roman", serif;
+    text-shadow: 1px 1px 0 #000; cursor: pointer;
+    box-shadow: 0 0 12px #123bff33; transition: transform .15s, background .15s;
+  }
+  button:hover, button:focus-visible { background: #101020; transform: scale(1.025); outline: none; }
+  button:focus-visible { box-shadow: 0 0 0 3px var(--red); }
+  .unsure { margin-top: 8px; border-color: var(--red); }
+  #answer {
+    display: none; font-size: clamp(1.35rem, 4.5vw, 2.1rem); line-height: 1.55;
+    color: var(--red); text-shadow: 1px 1px 0 #080808, -1px -1px 0 #080808;
+    border: 1px solid #123bff; border-radius: 16px; padding: 25px 20px;
+    background: #030308; box-shadow: 0 0 22px #123bff22;
+  }
+  body.answered main { max-width: 700px; }
+</style>
+</head>
+<body>
+<main>
+  <section id="question">
+    <h1>Você que namora +EU?</h1>
+    <div class="options">
+      <button type="button" data-answer="sim">SIM</button>
+      <button type="button" data-answer="claro">CLARO</button>
+      <button type="button" class="unsure" data-answer="nao-sei">Não sei</button>
+    </div>
+  </section>
+  <p id="answer" role="status" aria-live="polite"></p>
+</main>
+<script>
+  const messages = {
+    "sim": "Ta bom, Mais porque vc não fala isso diretamente pra mim em vez de so falar sim pelo meu site?",
+    "claro": "okay CLARO sim... mais porque não deixar claro que quer também? Em vez de dificultar minha vida além de deixá-la triste por não me dar uma resposta",
+    "nao-sei": "você não sabe ou você só não sabe como dizer não?"
+  };
+  document.querySelectorAll("[data-answer]").forEach(button => {
+    button.addEventListener("click", () => {
+      document.getElementById("answer").textContent = messages[button.dataset.answer];
+      document.getElementById("question").remove();
+      document.getElementById("answer").style.display = "block";
+      document.body.classList.add("answered");
+    });
+  });
+</script>
+</body>
+</html>
